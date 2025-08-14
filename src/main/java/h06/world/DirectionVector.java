@@ -1,6 +1,7 @@
 package h06.world;
 
 
+import fopbot.Direction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.SolutionOnly;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
@@ -85,7 +86,9 @@ public enum DirectionVector {
      */
     @StudentImplementationRequired
     public DirectionVector rotate270() {
-        return crash(); // TODO: H1.1 - remove if implemented
+        return this == UP ? LEFT :
+               this == LEFT ? DOWN :
+               this == DOWN ? RIGHT : UP;
     }
 
     /**
@@ -95,7 +98,17 @@ public enum DirectionVector {
      */
     @StudentImplementationRequired
     public DirectionVector rotate90() {
-        return crash(); // TODO: H1.2 - remove if implemented
+        if (this == UP){
+            return RIGHT;
+        }
+        if (this == RIGHT){
+            return DOWN;
+        }
+        if (this == DOWN){
+            return LEFT;
+        } else {
+            return UP;
+        }
     }
 
     /**

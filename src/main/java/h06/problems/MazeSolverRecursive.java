@@ -27,19 +27,29 @@ public class MazeSolverRecursive implements MazeSolver {
     @StudentImplementationRequired
     @Override
     public DirectionVector nextStep(World world, Point p, DirectionVector d) {
-        return crash(); // TODO: H3.1 - remove if implemented
+        return !world.isBlocked(p,d.rotate270()) ? d.rotate270(): nextStep(world,p,d.rotate90());
     }
 
     @StudentImplementationRequired
     @Override
     public int numberOfSteps(World world, Point s, Point e, DirectionVector d) {
-        return crash(); // TODO: H3.2 - remove if implemented
+        if (s.equals(e)){
+            return 1;
+        }
+        else {
+            Point nextPosition = nextStep(world,s,d).getMovement(s);
+            DirectionVector nextDirection = nextStep(world,s,d);
+            return 1 + numberOfSteps(world, nextPosition, e, nextDirection);
+        }
     }
 
     @StudentImplementationRequired
     @Override
     public Point[] solve(World world, Point s, Point e, DirectionVector d) {
-        return crash(); // TODO: H3.3 - remove if implemented
+        int steps = numberOfSteps(world, s, e, d);
+        Point[] path = new Point[steps];
+        solveHelper(world, s, e, d, path, 0);
+        return path;
     }
 
     /**
@@ -54,6 +64,14 @@ public class MazeSolverRecursive implements MazeSolver {
      */
     @StudentImplementationRequired
     private void solveHelper(World world, Point p, Point e, DirectionVector d, Point[] path, int index) {
-        crash(); // TODO: H3.3 - remove if implemented
+        if (p.equals(e)){
+            path[index] = p;
+        }
+        else {
+            path[index++] = p;
+            Point nextPosition = nextStep(world,p,d).getMovement(p);
+            DirectionVector nextDirection = nextStep(world,p,d);
+            solveHelper(world, nextPosition, e, nextDirection, path, index);
+        }
     }
 }

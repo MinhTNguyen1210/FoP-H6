@@ -130,6 +130,10 @@ public class World {
      */
     @StudentImplementationRequired
     public boolean isBlocked(Point p, DirectionVector d) {
-        return crash(); // TODO: H2 - remove if implemented
+        Point newPosition = d.getMovement(p);
+        int x = d==DirectionVector.LEFT ? newPosition.x: p.x;
+        int y = d==DirectionVector.DOWN ? newPosition.y : p.y;
+        boolean horizontal = (d==DirectionVector.LEFT || d == DirectionVector.RIGHT) ? false : true;
+        return isBlocked(x, y, horizontal) || isOutside(newPosition.x, newPosition.y);
     }
 }
